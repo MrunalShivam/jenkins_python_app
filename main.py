@@ -1,9 +1,11 @@
-from scraper import scrape_tweets
+from scraper import collect_all_hashtags
+from analysis import run_analysis
+from selenium import webdriver
 
-# First scrape tweets
-scrape_tweets(200)
 
-# Then run analysis
-import analysis
+driver = webdriver.Chrome()
+# Collect tweets
+all_tweets = collect_all_hashtags(driver)
 
-print("Completed")
+# Analyze collected tweets
+results = run_analysis(all_tweets)
